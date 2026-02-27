@@ -14,9 +14,9 @@ export default function TestDbPage() {
     const TEST_COUNSELOR_ID = "123";
 
     const result = await createStudent({
-      firstName: "John",
-      lastName: "Doe",
-      email: `john.doe.${Math.floor(Math.random() * 1000)}@example.com`,
+      firstName: "Aadeesh",
+      lastName: "Sharma",
+      email: `aadeesh.sharma.${Math.floor(Math.random() * 1000)}@example.com`,
       counselorId: TEST_COUNSELOR_ID,
     });
 

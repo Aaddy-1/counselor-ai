@@ -47,7 +47,7 @@ model Student {
   counselor       Counselor        @relation(fields: [counselorId], references: [id], onDelete: Cascade)
 
   // One-to-one relationship for AI Parsing results
-  academicRecord  AcademicRecord?
+  academicRecord  AcademicRecord? // TODO: One to many relationship
   
   createdAt       DateTime         @default(now())
   updatedAt       DateTime         @updatedAt
