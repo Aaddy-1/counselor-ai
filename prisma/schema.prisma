@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// --- Enums ---
+
+enum ApplicationStatus {
+  REACH
+  SAFE
+  DREAM
+}
+
+enum StudentStatus {
+  PROSPECT
+  ACTIVE
+  COMPLETED
+  GAPPED
+}
+
+// --- Models ---
+
+model Counselor {
+  id        String    @id @default(cuid())
+  email     String    @unique
+  firstName String    // Required for B2B personalization
+  lastName  String?    // Required
+  students  Student[] // One-to-many relationship
+  
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Student {
+  id              String           @id @default(cuid())
+  firstName       String
+  lastName        String
+  email           String           @unique
+  status          StudentStatus    @default(PROSPECT)
+  
+  // Explicit Multi-tenancy Relation
+  counselorId     String
+  counselor       Counselor        @relation(fields: [counselorId], references: [id], onDelete: Cascade)
+
+  // One-to-one relationship for AI Parsing results
+  academicRecord  AcademicRecord?
+  
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  @@index([counselorId]) 
+}
+
+model AcademicRecord {
+  id                String   @id @default(cuid())
+  studentId         String   @unique
+  student           Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  
+  gpa               Float?
+  testScores        Json?    
+  rawTranscriptText String?  @db.Text
+  extractedData     Json?    
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
