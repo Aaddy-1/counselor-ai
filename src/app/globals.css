@@ -122,5 +122,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    transition:
+      background-color 150ms ease-in-out,
+      color 150ms ease-in-out;
   }
 }
